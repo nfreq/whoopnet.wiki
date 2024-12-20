@@ -7,7 +7,7 @@ The calibration process include:
 
 ## Before we start
 
-* Note, since we are using ROS2, but want to utilize the amazing calibration software [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
+* Note, since we are using ROS2, but want to utilize the excellent calibration software [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
 
 * install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in kalibr docker container
 * Commit Docker container changes for future use.
