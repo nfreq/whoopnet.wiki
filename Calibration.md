@@ -31,7 +31,7 @@ docker commit <container_id_or_name> whoopnet_cal:latest
 todo: add instructions to setup ROS Allan Variance
 ```
 
-[ **ROS2** ]
+## Recording Camera and IMU Data
 ```
 #record raw camera frames and imu data to a bag file
 ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
@@ -44,18 +44,8 @@ ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
 rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_imu-94hz.bag
 ```
 
-[ **ROS1** ]
-Calibrate camera instrinsics (within ros docker container)
+# Record Static IMU Data (Temperature Stable and Isolated for 12-24hrs)
 ```
-rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --target april_8x8_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
-
-# Same as above, but with manual focal length initial guess
-KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_30fps_imu_94hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
-```
-
-[ **ROS2** ]
-```
-#record 12-24hrs isolated static imu data for allan variance calculations
 ros2 bag record --output ros2bag_calib_a-variance_12hr_imu-94hz topics /drone/imu
 
 ros2 bag info io_test/
@@ -83,19 +73,28 @@ rosbags-convert --src ros2bag_calib_a-variance_12hr_imu-94hz/ --dst ros2bag_cali
 
 ```
 
-[ **ROS1** ]
+# Calibrate Static Camera Intrinsics (ROS1)
+```
+rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --target april_8x8_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
+
+# Same as above, but with manual focal length initial guess
+KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_30fps_imu_94hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 ```
 
-#kick off roscore
+# Calibrate Static IMU Intrinsics (ROS1)
+```
 roscore & 
 
-#calculate allan variance
 rosrun allan_variance_ros allan_variance ./ ./imu-config-mobula6.yaml 
 
 rosrun allan_variance_ros analysis.py --data allan_variance.csv --config imu-config-mobula6.yaml 
+```
 
-# finally, calibrate the extrinsics 
-Finally calibrate our imu+camera extrinsics
+# Calibrate IMU+Camera Extrinsics (ROS1)
+```
+#it not already running
+roscore & 
+
 rosrun kalibr kalibr_calibrate_imu_camera --imu-models calibrated --reprojection-sigma 1.0 --target april_6x6_80x80cm.yaml --imu static_imu/imu.yaml --cams static_cam/calib_cam-30fps_imu-100hz_01-camchain.yaml --bag calib_cam_30hz_imu_100hz.bag
 
 Inspect results (time shift reasonable? does the transform matrix make sense? (should represent physical distance between camera and imu sensor)
