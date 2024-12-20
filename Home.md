@@ -4,13 +4,13 @@ whoopnet
 ## ros2
 ```
 #record raw camera frames and imu data to a bag file
-ros2 bag record --output ros2bag_calib_cam-30fps_imu-92hz topics /drone/camera_raw /drone_imu
+ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
 
 #playback recorded bag file
-ros2 bag play ros2bag_calib_cam-30fps_imu-92hz/
+ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
 
 #convert to ROS1 format for Kalibr
-rosbags-convert --src ros2bag_calib_cam-30fps_imu-92hz/ --dst calib_cam-30fps_imu-92hz.bag
+rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_imu-94hz.bag
 
 # setup and run ROS1 docker container with Kalibr and Allen Variance ROS package
 git clone https://github.com/ethz-asl/kalibr.git
@@ -33,17 +33,17 @@ todo: add instructions to setup ROS1 Docker container, Kalibr and Allan Variance
 rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --target april_8x8_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 
 # this is same as above but with manual init focal length (clean this up)
-KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_60hz_imu_92hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
+KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_30fps_imu_94hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 
 #[ROS2 System]
 #----------------
 #record 12-24hrs isolated static imu data for allan variance calculations
-ros2 bag record --output ros2bag_calib_a-variance_12hr_imu-92hz topics /drone/imu
-rosbags-convert --src ros2bag_calib_a-variance_12hr_imu-92hz/ --dst ros2bag_calib_a-variance_12hr_imu-92hz.bag
+ros2 bag record --output ros2bag_calib_a-variance_12hr_imu-94hz topics /drone/imu
+rosbags-convert --src ros2bag_calib_a-variance_12hr_imu-94hz/ --dst ros2bag_calib_a-variance_12hr_imu-94hz.bag
 
 # Inspect rosbag recording
-rosbag info ros2bag_calib_a-variance_12hr_imu-92hz.bag 
-path:        ros2bag_calib_a-variance_12hr_imu-92h.bag
+rosbag info ros2bag_calib_a-variance_12hr_imu-94hz.bag 
+path:        ros2bag_calib_a-variance_12hr_imu-94hz.bag
 version:     2.0
 duration:    12hr 17:18s (44238s)
 start:       Dec 01 2024 20:42:30.36 (1733085750.36)
