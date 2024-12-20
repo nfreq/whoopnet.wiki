@@ -30,7 +30,7 @@ This flexibility allows your 20-gram robot to leverage a 20-kilogram brain, depe
 
 ## Hardware
 #### FPV Multirotors
-- Any multirotor with ELRS and a VRX that has HDMI OUT
+- Any multirotor with ELRS, Betaflight, HDZero and a VRX that has HDMI OUT
 - 65mm class (sub-25-gram) multirotors:  
   - **Mobula6 HDZero ECO 2024**  
   - **Mobula6 Freestyle HD**
@@ -43,19 +43,18 @@ This flexibility allows your 20-gram robot to leverage a 20-kilogram brain, depe
 
 #### VRX with HDMI Output
 - A video receiver capable of streaming real-time FPV video feed through an HDMI interface.  
-- Example: **HDZero VRX (HDZero Monitor) /w HDMI Output**
+- HDZero VRX (HDZero Monitor, VRX Module or Goggles) /w HDMI Output**
 
 #### Video Capture Device
-- Captures the video feed from the VRX and integrates it into the system for processing and display.  
-- **Recommendation:** 60Hz for calibration; 30Hz should be fine for real-time control.
+- USB HDMI Capture device that supports 1280x720 @ 30HZ
 
-#### ELRS Receiver to USB Gamepad
-- Converts ELRS signals to a USB gamepad for utilization with the RC handset input and mixing capabilities.  
-- Examples: **SquidStick, RC Handset USB**, etc.
+#### ELRS Receiver to USB Gamepad (Alternatively direct with any USB gamepad)
+- ELRS RX to a USB gamepad for RC mixing (e.g. manual control, ai control, mixed)
+- [SquidStick](https://elrsquidstick.com/)  
 
 #### RC Handset
 - For Manual Flight Control and Expert Pilot Training
-- Examples: RadioMaster Boxer Radio Transmitter
+- [Boxer Radio Transmitter](https://www.radiomasterrc.com/products/boxer-radio-controller-m2)
 
 #### FPV Goggles (Optional)
 - For Manual Flight Feedback and Expert Pilot Training
