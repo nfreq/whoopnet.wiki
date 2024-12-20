@@ -15,6 +15,8 @@ The calibration process include:
 * Step4: install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros)
 * Step5: Commit Docker container changes for future use.
 
+
+```
 #record raw camera frames and imu data to a bag file
 ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
 
@@ -94,3 +96,4 @@ Inspect results (time shift reasonable? does the transform matrix make sense? (s
 
 [ROS2 System]
 ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+```
