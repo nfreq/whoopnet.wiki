@@ -48,14 +48,7 @@ This flexibility allows your 20-gram robot to leverage a 20-kilogram brain, depe
 #### Video Capture Device
 - USB HDMI Capture device that supports 1280x720 @ 30HZ
 
-#### ELRS Receiver to USB Gamepad (Alternatively direct with any USB gamepad)
-- ELRS RX to a USB gamepad for RC mixing (e.g. manual control, ai control, mixed)
-- [SquidStick](https://elrsquidstick.com/)  
-
 #### RC Handset
 - For Manual Flight Control and Expert Pilot Training
 - [Boxer Radio Transmitter](https://www.radiomasterrc.com/products/boxer-radio-controller-m2)
-
-#### FPV Goggles (Optional)
-- For Manual Flight Feedback and Expert Pilot Training
-- Examples: HDZero Goggles
+- [SquidStick](https://elrsquidstick.com/) ELRS RX To Gamepad (for wireless experience) OR use Boxer Radio USB Gamepad Mode
