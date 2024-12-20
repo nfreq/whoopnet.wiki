@@ -6,6 +6,9 @@ While compatible with any unmodified FPV multirotor that supports ELRS and Betaf
 
 This flexibility allows your 20-gram robot to leverage a 20-kilogram brain, depending on your edge compute requirements, enabling scalable computational power for advanced tasks and experimentation.
 
+## Goal:
+
+
 ## Challenges:
 * Un-syncronized Camera and IMU feeds
 * Low Frequency IMU (~100hz)
