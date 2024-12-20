@@ -13,7 +13,7 @@ ros2 bag play ros2bag_calib_cam-30fps_imu-92hz/
 rosbags-convert --src ros2bag_calib_cam-30fps_imu-92hz/ --dst calib_cam-30fps_imu-92hz.bag
 
 # setup and run ROS1 docker container with Kalibr and Allen Variance ROS package
-todo: add instructions
+todo: add instructions to setup ROS1 Docker container, Kalibr and Allan Variance tools
 
 #[ROS1 System]
 #---------------
@@ -44,5 +44,25 @@ topics:      /drone/imu   4159230 msgs    : sensor_msgs/Imu
 
 #Sanity check verified: frequency of imu data 4159230 / 44238 = 94hz
 
+#Create a configuration file
+# imu-config-mobula6.yaml 
+   imu_topic: "/drone/imu"
+   imu_rate: 94
+   measure_rate: 94 # Rate to which imu data is subsampled
+   sequence_time: 44238 # approx 12 hours in seconds
 
+#kick off roscore
+roscore & 
+
+#calculate allan variance
+rosrun allan_variance_ros allan_variance ./ ./imu-config-mobula6.yaml 
+
+rosrun allan_variance_ros analysis.py --data allan_variance.csv --config imu-config-mobula6.yaml 
+
+
+# finally, calibrate the extrinsics 
+Finally calibrate our imu+camera extrinsics
+rosrun kalibr kalibr_calibrate_imu_camera --imu-models calibrated --reprojection-sigma 1.0 --target april_6x6_80x80cm.yaml --imu static_imu/imu.yaml --cams static_cam/calib_cam-30fps_imu-100hz_01-camchain.yaml --bag calib_cam_30hz_imu_100hz.bag
+
+Inspect results (time shift reasonable? does the transform matrix make sense? (should represent physical distance between camera and imu sensor)
 ```
