@@ -78,4 +78,9 @@ Finally calibrate our imu+camera extrinsics
 rosrun kalibr kalibr_calibrate_imu_camera --imu-models calibrated --reprojection-sigma 1.0 --target april_6x6_80x80cm.yaml --imu static_imu/imu.yaml --cams static_cam/calib_cam-30fps_imu-100hz_01-camchain.yaml --bag calib_cam_30hz_imu_100hz.bag
 
 Inspect results (time shift reasonable? does the transform matrix make sense? (should represent physical distance between camera and imu sensor)
+
+
+[ROS2 System]
+ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+
 ```
