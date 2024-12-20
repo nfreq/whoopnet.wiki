@@ -7,9 +7,9 @@ The calibration process include:
 
 ## Before we start
 
-* Note, since we are using ROS2, but want to utilize the excellent calibration software [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
+* [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
 
-* install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in kalibr docker container
+* Install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in kalibr docker container
 * Commit Docker container changes for future use.
 
 ### [Foxglove Studio](https://foxglove.dev/download) with [ROS Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/)
