@@ -14,23 +14,9 @@ The calibration process include:
 
 ### [Foxglove Studio](https://foxglove.dev/download) with [ROS Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/)
 
-
 ```ros2 launch foxglove_bridge foxglove_bridge_launch.xml```
 
-[ **ROS2** ]
-```
-#record raw camera frames and imu data to a bag file
-ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
-
-#playback recorded bag file
-ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
-
-#convert to ROS1 format for Kalibr
-rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_imu-94hz.bag
-```
-
-
-# Setup ROS1 docker container with Kalibr and Allen Variance ROS package
+# Setup Kalibr and ROS Allan Variance ROS1 Docker
 ```
 git clone https://github.com/ethz-asl/kalibr.git
 
@@ -49,6 +35,18 @@ Kalibr Docker Container Modification (Since we are Running ROS2 we want to perfo
 Install allan_variance_ros package and save a new kalibr based docker image
 docker commit <container_id_or_name> whoopnet_cal:latest
 todo: add instructions to setup ROS Allan Variance
+```
+
+[ **ROS2** ]
+```
+#record raw camera frames and imu data to a bag file
+ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
+
+#playback recorded bag file
+ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
+
+#convert to ROS1 format for Kalibr
+rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_imu-94hz.bag
 ```
 
 [ **ROS1** ]
