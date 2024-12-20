@@ -63,21 +63,19 @@ KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_cal
 #record 12-24hrs isolated static imu data for allan variance calculations
 ros2 bag record --output ros2bag_calib_a-variance_12hr_imu-94hz topics /drone/imu
 
+ros2 bag info io_test/
 
-# Inspect rosbag recording
-rosbag info ros2bag_calib_a-variance_12hr_imu-94hz.bag 
-path:        ros2bag_calib_a-variance_12hr_imu-94hz.bag
-version:     2.0
-duration:    12hr 17:18s (44238s)
-start:       Dec 01 2024 20:42:30.36 (1733085750.36)
-end:         Dec 02 2024 08:59:48.75 (1733129988.75)
-size:        1.5 GB
-messages:    4159230
-compression: none [1456/1456 chunks]
-types:       sensor_msgs/Imu [6a62c6daae103f4ff57a132d6f95cec2]
-topics:      /drone/imu   4159230 msgs    : sensor_msgs/Imu
+Files:             io_test_0.db3
+Bag size:          3.1 GiB
+Storage id:        sqlite3
+Duration:          40.359078974s
+Start:             Dec 20 2024 14:31:28.870409729 (1734723088.870409729)
+End:               Dec 20 2024 14:32:09.229488703 (1734723129.229488703)
+Messages:          5013
+Topic information: Topic: /drone/camera_raw | Type: sensor_msgs/msg/Image | Count: 1211 | Serialization Format: cdr
+                   Topic: /drone/imu | Type: sensor_msgs/msg/Imu | Count: 3802 | Serialization Format: cdr
 
-#Verify data frequency of imu data 4159230 / 44238 = 94hz
+#Verify data frequency of imu data 3802 / 40.359 = ~94hz
 
 #Create a configuration file
 # imu-config-mobula6.yaml 
