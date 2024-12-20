@@ -1,4 +1,4 @@
-* # Whoopnet Installation
+# Whoopnet Installation
 
 
 ## Setup
