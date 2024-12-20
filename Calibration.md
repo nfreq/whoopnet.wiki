@@ -1,5 +1,3 @@
-# Calibration
-
 The process:
 * Static Camera Intrinsic Calibration
 * Static IMU Allan Variance Calculations
