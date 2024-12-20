@@ -12,7 +12,7 @@ The calibration process include:
 * install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in kalibr docker container
 * Commit Docker container changes for future use.
 
-### [Foxglove Studio](https://foxglove.dev/download) and ROS [Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/)
+### [Foxglove Studio](https://foxglove.dev/download) with [ROS Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/)
 
 
 ```ros2 launch foxglove_bridge foxglove_bridge_launch.xml```
