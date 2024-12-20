@@ -1,4 +1,4 @@
-The process:
+## The process
 * Static Camera Intrinsic Calibration
 * Static IMU Allan Variance Calculations
 * Dynamic Camera+IMU Extrinsic Calibration 
