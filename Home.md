@@ -13,6 +13,18 @@ ros2 bag play ros2bag_calib_cam-30fps_imu-92hz/
 rosbags-convert --src ros2bag_calib_cam-30fps_imu-92hz/ --dst calib_cam-30fps_imu-92hz.bag
 
 # setup and run ROS1 docker container with Kalibr and Allen Variance ROS package
+git clone https://github.com/ethz-asl/kalibr.git
+cd kalibr/
+docker build -t kalibr -f Dockerfile_ros1_20_04 .
+FOLDER=/mnt/weightstorage/camera_imu_calibration/
+#setup permission for x11 forwarding (if you want, not necessary but helpful)
+xhost +local:root
+docker run -it -e "DISPLAY" -e "QT_X11_NO_MITSHM=1"     -v "/tmp/.X11-unix:/tmp/.X11-unix:rw"     -v "$FOLDER:/data" kalibr
+
+
+#Kalibr Docker Container Modification (Since we are Running ROS2 we want to perform Kalibr ROS1 calibrations inside of a container)
+# Installed allan_variance_ros package and save a new kalibr based docker image
+docker commit <container_id_or_name> whoopnet_cal:latest
 todo: add instructions to setup ROS1 Docker container, Kalibr and Allan Variance tools
 
 #[ROS1 System]
@@ -51,6 +63,7 @@ topics:      /drone/imu   4159230 msgs    : sensor_msgs/Imu
    measure_rate: 94 # Rate to which imu data is subsampled
    sequence_time: 44238 # approx 12 hours in seconds
 
+#[ROS1 System]
 #kick off roscore
 roscore & 
 
