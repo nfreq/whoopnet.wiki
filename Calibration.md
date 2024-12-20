@@ -5,16 +5,12 @@ The calibration process include:
 * Static IMU Allan Variance Calculations
 * Dynamic Camera+IMU Extrinsic Calibration 
 
-## Before we start
+## Prerequisites
 
-* [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
+* Install [Kalibr](https://github.com/ethz-asl/kalibr) which currently requires ROS1, [setup kalibr docker env](https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr).
+* Install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in Kalibr docker container
+* [Foxglove Studio](https://foxglove.dev/download) with [ROS Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/) for visualization
 
-* Install [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros) in kalibr docker container
-* Commit Docker container changes for future use.
-
-### [Foxglove Studio](https://foxglove.dev/download) with [ROS Foxglove Bridge](https://docs.foxglove.dev/docs/connecting-to-data/ros-foxglove-bridge/)
-
-```ros2 launch foxglove_bridge foxglove_bridge_launch.xml```
 
 ## Setup Kalibr and ROS Allan Variance ROS1 Docker
 ```
@@ -43,6 +39,7 @@ todo: add instructions to setup ROS Allan Variance
 ros2 bag record --output ros2bag_calib_cam-30fps_imu-94hz topics /drone/camera_raw /drone_imu
 
 #playback recorded bag file
+ros2 launch foxglove_bridge foxglove_bridge_launch.xml &
 ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
 
 #convert to ROS1 format for Kalibr
@@ -50,11 +47,11 @@ rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_im
 ```
 
 [ **ROS1** ]
+Calibrate camera instrinsics (within ros docker container)
 ```
-#first calibrate camera instrinsics (within ros docker container)
 rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --target april_8x8_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 
-# this is same as above but with manual init focal length (clean this up)
+# Same as above, but with manual focal length initial guess
 KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_30fps_imu_94hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 ```
 
