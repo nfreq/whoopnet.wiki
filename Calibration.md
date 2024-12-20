@@ -44,7 +44,7 @@ ros2 bag play ros2bag_calib_cam-30fps_imu-94hz/
 rosbags-convert --src ros2bag_calib_cam-30fps_imu-94hz/ --dst calib_cam-30fps_imu-94hz.bag
 ```
 
-# Record Static IMU Data (Temperature Stable and Isolated for 12-24hrs)
+## Record Static IMU Data (Temperature Stable and Isolated for 12-24hrs)
 ```
 ros2 bag record --output ros2bag_calib_a-variance_12hr_imu-94hz topics /drone/imu
 
@@ -73,7 +73,7 @@ rosbags-convert --src ros2bag_calib_a-variance_12hr_imu-94hz/ --dst ros2bag_cali
 
 ```
 
-# Calibrate Static Camera Intrinsics (ROS1)
+## Calibrate Static Camera Intrinsics (ROS1)
 ```
 rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --target april_8x8_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 
@@ -81,7 +81,7 @@ rosrun kalibr kalibr_calibrate_cameras --bag calib_cam-30fps_imu-100hz_01.bag --
 KALIBR_MANUAL_FOCAL_LENGTH_INIT=1 data/static_cam/60hz# rosrun kalibr kalibr_calibrate_cameras --bag ../../calib_cam_30fps_imu_94hz.bag --target ../../april_6x6_80x80cm.yaml --models pinhole-equi --topics /drone/camera_raw --bag-freq 10 --show-extraction
 ```
 
-# Calibrate Static IMU Intrinsics (ROS1)
+## Calibrate Static IMU Intrinsics (ROS1)
 ```
 roscore & 
 
@@ -90,7 +90,7 @@ rosrun allan_variance_ros allan_variance ./ ./imu-config-mobula6.yaml
 rosrun allan_variance_ros analysis.py --data allan_variance.csv --config imu-config-mobula6.yaml 
 ```
 
-# Calibrate IMU+Camera Extrinsics (ROS1)
+## Calibrate IMU+Camera Extrinsics (ROS1)
 ```
 #it not already running
 roscore & 
