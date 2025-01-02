@@ -18,7 +18,10 @@ ___
 <div align="center">
   <img src="https://github.com/user-attachments/assets/7331890b-623d-4bba-9e12-3f2614ad0907" alt="whoopnet_hw" width="80%" style="display:inline-block;"> 
 </div>
-
+<div align="center">
+  <img width="50%" alt="io" src="https://github.com/user-attachments/assets/d69b8239-7da3-4588-a2e5-e0ff1b9d51e4" />
+  <img width="50% alt="200g brain" src="https://github.com/user-attachments/assets/20f0c1b4-5ced-48e1-adef-8a3f1b4f99bb" />
+</div>
 ### Challenges:
 * Un-syncronized Camera and IMU feeds
 * Low Frequency IMU (~100hz)
