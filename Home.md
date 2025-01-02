@@ -28,14 +28,12 @@ ___
 * Murphy
 
 ### Strategy
-* Betaflight for high performance flight control
+* Synchronize IMU and Camera via FC timestamp over **OSD** and **telemetry** 
 * Betaflight Modifications:
-  1. Telemetry: Disable Existing Telemetry. Send raw IMU CRSF telemetry packets @ ~100hz (include FC RTC timestamp)
-  2. OSD: Increase OSD Refresh Rate to 30hz and send FC RTC timestamp (data intake will extract via OCR)
+  1. Disable existing telemetry. Send raw IMU CRSF telemetry packets @ ~100hz (with FC timestamp)
+  2. Increase OSD refresh rate to 30hz and send FC timestamp (receive and extract via OCR)
 * ELRS v3 F1000HZ to support the new telemetry bandwidth requirements
 * HDZero Video System (low and **fixed** latency)
-* ROS2 timestamps in IMU and Camera topics will use FC RTC timestamp to keep the data as synchronized as possible
-
 
 
 ### Hardware
